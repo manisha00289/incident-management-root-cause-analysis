@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![PySpark](https://img.shields.io/badge/PySpark-Local%20Mode-E25A1C)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
-![Testing](https://img.shields.io/badge/Tests-37%20Passing-success)
+[![Tests](https://github.com/manisha00289/incident-management-root-cause-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/manisha00289/incident-management-root-cause-analysis/actions/workflows/tests.yml)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Project-In%20Development-yellow)
 
@@ -112,7 +112,7 @@ The two implemented workflows currently operate independently. Integration into 
 | Cloud ETL | AWS Glue | Planned |
 | Cloud Monitoring | Amazon CloudWatch | Planned |
 | Containerization | Docker | Planned |
-| CI/CD | GitHub Actions | Planned |
+| CI/CD | GitHub Actions | Implemented |
 | API Development | FastAPI | Future Enhancement |
 | Dashboard | Streamlit | Future Enhancement |
 
@@ -171,7 +171,7 @@ The project currently includes 37 automated tests covering:
 - Dataset preparation.
 - Feature building and model evaluation scripts.
 
-Latest verified result: **37 tests passed.**
+Latest verified result: **37 tests passed.** GitHub Actions runs the full test suite and the sample report on every push to `main`.
 
 ## Sample Output
 
@@ -355,6 +355,10 @@ incident-management-root-cause-analysis/
 │   ├── test_dataset_preparation.py
 │   └── test_evaluation_scripts.py
 │
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
 ├── requirements.txt
 ├── pytest.ini
 ├── .gitignore
@@ -443,7 +447,7 @@ The project is being developed incrementally across four phases.
 - [x] PySpark-based HDFS processing (local mode).
 - [ ] AWS cloud integration.
 - [ ] Docker-based deployment.
-- [ ] CI/CD automation using GitHub Actions.
+- [x] CI/CD automation using GitHub Actions (tests run on every push).
 - [ ] Cloud monitoring with Amazon CloudWatch.
 
 ## Engineering Approach
