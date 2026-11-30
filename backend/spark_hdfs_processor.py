@@ -1,4 +1,17 @@
+"""
+Process the HDFS benchmark log with PySpark and build block-level features.
 
+Run from the project root:
+    python -m backend.spark_hdfs_processor \
+        --log-file data/raw/HDFS.log \
+        --templates data/raw/HDFS.log_templates.csv \
+        --output data/processed/spark_block_features.csv
+
+Without --output, the script prints sample results and does not write a file.
+"""
+
+import argparse
+import csv
 import os
 import sys
 from pathlib import Path
@@ -16,13 +29,10 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
 
-# Local HDFS benchmark dataset location.
-HDFS_LOG_PATH = Path(
-    r"C:\datasets\HDFS\extracted\HDFS.log"
-)
-HDFS_TEMPLATE_PATH = Path(
-    r"C:\datasets\HDFS\extracted\preprocessed\HDFS.log_templates.csv"
-)
+# Default dataset locations, relative to the project root.
+# Override them with --log-file and --templates.
+DEFAULT_LOG_PATH = Path("data/raw/HDFS.log")
+DEFAULT_TEMPLATE_PATH = Path("data/raw/HDFS.log_templates.csv")
 # Regex pattern matching the existing Phase 1 HDFS parser.
 LOG_PATTERN = (
     r"^(\d{6})\s+"
@@ -45,6 +55,8 @@ def create_spark_session() -> SparkSession:
         .appName("IncidentManagementHDFSProcessor")
         .master("local[*]")
         .config("spark.sql.shuffle.partitions", "8")
+        .config("spark.driver.host", "localhost")
+        .config("spark.driver.bindAddress", "127.0.0.1")
         .getOrCreate()
     )
 
@@ -216,7 +228,7 @@ def add_event_template_matches(parsed_df, template_path: Path):
 
     return matched_df
 
-def validate_event_matching(matched_df, template_path: Path):
+def validate_event_matching(matched_df, template_path: Path, sample_size: int = 1000):
     """
     Compare Spark event matching results with
     the original Phase 1 Python event matcher.
@@ -225,12 +237,12 @@ def validate_event_matching(matched_df, template_path: Path):
     # Load the original Python event templates.
     templates = load_event_templates(template_path)
 
-    # Select 10 parsed records from Spark.
+    # Select a sample of parsed records from Spark.
     sample = (
         matched_df
         .filter(F.col("parse_status") == "PARSED")
         .select("message", "event_id")
-        .limit(1000)
+        .limit(sample_size)
         .collect()
     )
 
@@ -287,12 +299,12 @@ def aggregate_block_features(matched_df):
         F.explode("block_ids")
     )
 
-     # Create aggregation expressions for all 29 event types
+    # Create aggregation expressions for all 29 event types
     event_count_expressions = [
-           F.sum(
-               F.when(F.col("event_id") == event_id, 1).otherwise(0)
-           ).alias(event_id)
-           for event_id in EVENT_IDS
+        F.sum(
+            F.when(F.col("event_id") == event_id, 1).otherwise(0)
+        ).alias(event_id)
+        for event_id in EVENT_IDS
     ]
 
     # Aggregate log-level features for each block
@@ -312,8 +324,7 @@ def aggregate_block_features(matched_df):
 
             F.min("timestamp").alias("first_seen"),
             F.max("timestamp").alias("last_seen"),
-              
-              *event_count_expressions
+            *event_count_expressions
         )
     )
 
@@ -321,17 +332,92 @@ def aggregate_block_features(matched_df):
 
     return block_features_df
 
-def main():
+def write_block_features_csv(block_features_df, output_path: Path) -> int:
+    """
+    Write block features to one CSV file, in the same column layout as
+    backend/block_processor.py, so scripts/evaluate_model.py can use it.
+
+    Rows are streamed to the driver and written with Python's csv module,
+    which avoids Spark's Hadoop file writer (it needs extra setup on Windows).
+    """
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    fieldnames = [
+        "block_id",
+        "log_count",
+        "info_count",
+        "warn_count",
+        "first_seen",
+        "last_seen",
+        *EVENT_IDS,
+    ]
+
+    rows_written = 0
+
+    with output_path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for row in block_features_df.orderBy("block_id").toLocalIterator():
+            record = row.asDict()
+
+            for column in ("first_seen", "last_seen"):
+                if record[column] is not None:
+                    record[column] = record[column].isoformat(sep=" ")
+
+            writer.writerow({name: record[name] for name in fieldnames})
+            rows_written += 1
+
+    return rows_written
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Process HDFS logs with PySpark and build block-level features."
+    )
+    parser.add_argument(
+        "--log-file",
+        type=Path,
+        default=DEFAULT_LOG_PATH,
+        help=f"Raw HDFS log file (default: {DEFAULT_LOG_PATH})",
+    )
+    parser.add_argument(
+        "--templates",
+        type=Path,
+        default=DEFAULT_TEMPLATE_PATH,
+        help=f"LogHub event template CSV (default: {DEFAULT_TEMPLATE_PATH})",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Optional CSV path for the block features. If omitted, nothing is written.",
+    )
+    parser.add_argument(
+        "--validation-sample",
+        type=int,
+        default=1000,
+        help="Rows to cross-check against the Python event matcher (0 to skip).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
 
     spark = create_spark_session()
     spark.sparkContext.setLogLevel("WARN")
 
     try:
         print("\nStarting HDFS log processing...")
+        print(f"Log file:  {args.log_file}")
+        print(f"Templates: {args.templates}")
 
         parsed_df = read_and_parse_hdfs_logs(
             spark,
-            HDFS_LOG_PATH
+            args.log_file
         )
 
         print("\n--- Parsed DataFrame Schema ---")
@@ -339,20 +425,22 @@ def main():
 
         matched_df = add_event_template_matches(
             parsed_df,
-            HDFS_TEMPLATE_PATH
+            args.templates
         )
-        validate_event_matching(
-             matched_df,
-             HDFS_TEMPLATE_PATH
-         )
+
+        if args.validation_sample > 0:
+            validate_event_matching(
+                matched_df,
+                args.templates,
+                sample_size=args.validation_sample
+            )
 
         block_features_df = aggregate_block_features(matched_df)
 
         print("\n--- First 10 Block Features ---")
         block_features_df.show(10, truncate=False)
-       
-        print("\n--- First 10 Event Matches ---")
 
+        print("\n--- First 10 Event Matches ---")
         matched_df.select(
             "message",
             "event_id",
@@ -360,7 +448,11 @@ def main():
             "event_match_status"
         ).show(10, truncate=False)
 
-        print("\nSpark event matching sample completed successfully.")
+        if args.output is not None:
+            rows = write_block_features_csv(block_features_df, args.output)
+            print(f"\nWrote {rows:,} block feature rows to {args.output}")
+
+        print("\nSpark HDFS processing completed successfully.")
 
     finally:
         spark.stop()

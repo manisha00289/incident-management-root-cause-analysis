@@ -3,6 +3,7 @@
 **A Python-based incident analytics project featuring application log processing, incident detection, HDFS benchmark log analysis, and experimental machine learning-based anomaly detection. The project aims to evolve into an evidence-driven incident investigation platform.**
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
+![PySpark](https://img.shields.io/badge/PySpark-Local%20Mode-E25A1C)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
 ![Testing](https://img.shields.io/badge/Tests-37%20Passing-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -15,14 +16,15 @@
                                          by pipeline + code        (HIGH / MEDIUM / LOW)
 
   HDFS benchmark logs ──► Parse ──► Match 29 event templates ──► 32 features per block ──► Random Forest
-                                                                                          anomaly score
+  (11M lines, PySpark)                                             (575K blocks)            anomaly score
 ```
 
 1. **Parse** raw log lines into structured records (timestamp, level, pipeline or block ID, message).
 2. **Detect incidents** by grouping errors that repeat for the same pipeline and error code.
 3. **Rank severity** and keep the original log lines as evidence for each incident.
 4. **Save** incidents as a JSON report and in a SQLite table for tracking.
-5. **Experiment** with machine learning on the HDFS benchmark: turn each block's events into 32 count features and score blocks with a Random Forest.
+5. **Scale up with PySpark**: process the full 11-million-line HDFS benchmark and build 32 count features for each of its 575,061 blocks.
+6. **Experiment** with machine learning: score blocks with a Random Forest anomaly detector.
 
 Try it in under a minute: `python scripts/generate_sample_report.py` (see [Sample Output](#sample-output)).
 
@@ -35,7 +37,7 @@ The **Incident Management & Root Cause Analysis Platform** explores how data eng
 The current implementation consists of two independent Python-based workflows:
 
 - An application log incident detection pipeline with JSON reporting and SQLite persistence.
-- An HDFS benchmark log processing and experimental machine learning anomaly detection pipeline.
+- An HDFS benchmark log processing pipeline (in Python and in PySpark) with an experimental machine learning anomaly detector.
 
 The long-term goal is to bring these capabilities together into a unified incident investigation platform.
 
@@ -105,7 +107,7 @@ The two implemented workflows currently operate independently. Integration into 
 | Database | SQLite | Implemented |
 | Testing | Pytest | Implemented |
 | Version Control | Git, GitHub | Implemented |
-| Distributed Processing | Apache Spark, PySpark | Planned |
+| Distributed Processing | Apache Spark, PySpark | Implemented (local mode) |
 | Cloud Storage | Amazon S3 | Planned |
 | Cloud ETL | AWS Glue | Planned |
 | Cloud Monitoring | Amazon CloudWatch | Planned |
@@ -141,6 +143,7 @@ Implemented components:
 - Block-level event aggregation.
 - Event frequency feature extraction.
 - Dataset validation and preparation.
+- A PySpark version of the full pipeline for the complete 11-million-line dataset (see [PySpark HDFS Processing](#pyspark-hdfs-processing)).
 
 ### 4. Machine Learning Anomaly Detection
 
@@ -285,11 +288,26 @@ The original dataset is not bundled with this project. Download and prepare it s
 
 The raw dataset and generated feature files are maintained outside this GitHub repository.
 
+## PySpark HDFS Processing
+
+`backend/spark_hdfs_processor.py` processes the full HDFS benchmark with PySpark DataFrames, running locally on all CPU cores:
+
+1. Parses about 11 million raw log lines with native Spark regular expressions.
+2. Matches each message against the 29 LogHub event templates.
+3. Cross-checks a sample of Spark matches against the Python event matcher (latest run: 1,000 records, 0 mismatches).
+4. Aggregates one feature row per HDFS block (575,061 blocks) and writes them to CSV in the same format as the Python pipeline, so `scripts/evaluate_model.py` can use the output directly.
+
+```bash
+python -m backend.spark_hdfs_processor --log-file data/raw/HDFS.log --templates data/raw/HDFS.log_templates.csv --output data/processed/spark_block_features.csv
+```
+
+Requires Java 17 or later. On Windows, Spark may warn about a missing `winutils.exe`; this does not affect the run.
+
 ## Reproducing the Model Evaluation
 
 1. Download `HDFS.log`, `HDFS.log_templates.csv`, and `anomaly_label.csv` from [LogHub](https://github.com/logpai/loghub) into `data/raw/`.
 
-2. Build the block-level features (this reads about 11 million log lines, so it takes a while):
+2. Build the block-level features with either the Python script below or the [PySpark processor](#pyspark-hdfs-processing). Both produce the same CSV columns. This step reads about 11 million log lines, so it takes a while:
 
    ```bash
    python scripts/build_hdfs_features.py --log-file data/raw/HDFS.log --templates data/raw/HDFS.log_templates.csv --output data/processed/block_features.csv
@@ -316,7 +334,9 @@ incident-management-root-cause-analysis/
 │   ├── event_matcher.py
 │   ├── block_processor.py
 │   ├── dataset_preparation.py
-│   └── anomaly_detector.py
+│   ├── anomaly_detector.py
+│   ├── spark_hdfs_processor.py
+│   └── spark_smoke_test.py
 │
 ├── scripts/
 │   ├── generate_sample_report.py
@@ -336,6 +356,7 @@ incident-management-root-cause-analysis/
 │   └── test_evaluation_scripts.py
 │
 ├── requirements.txt
+├── pytest.ini
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -348,6 +369,7 @@ Local runtime data, downloaded datasets, and generated processing outputs are ex
 ### Prerequisites
 
 - Python 3.14 or a compatible Python environment.
+- Java 17 or later (only for the PySpark processor).
 - Git.
 - GitHub repository cloned locally.
 
@@ -418,7 +440,7 @@ The project is being developed incrementally across four phases.
 
 ### Phase 4: Cloud and Distributed Engineering
 
-- [ ] PySpark-based distributed processing.
+- [x] PySpark-based HDFS processing (local mode).
 - [ ] AWS cloud integration.
 - [ ] Docker-based deployment.
 - [ ] CI/CD automation using GitHub Actions.
