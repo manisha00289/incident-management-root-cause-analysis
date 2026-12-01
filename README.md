@@ -158,7 +158,7 @@ Implemented capabilities:
 - Class-weight balancing to account for class imbalance.
 - Model prediction and probability scoring using the trained classifier.
 
-A reproducible evaluation script, `scripts/evaluate_model.py`, runs both the random split and the pattern-separated validation and saves the results to a JSON report.
+A reproducible evaluation script, `scripts/evaluate_model.py`, runs both the random split and the pattern-separated validation and saves the results to [`reports/model_evaluation.json`](reports/model_evaluation.json). See [Model Evaluation and Validation](#model-evaluation-and-validation) for the results.
 
 ### 5. Automated Testing
 
@@ -217,11 +217,9 @@ The malformed line in the example log is skipped on purpose, to show how the par
 
 ## Model Evaluation and Validation
 
-The Random Forest classifier was evaluated through exploratory experiments using the HDFS benchmark dataset.
+The Random Forest classifier is evaluated on all 575,061 HDFS blocks (16,838 anomalies, 32 features) with `scripts/evaluate_model.py`. The full results, fold by fold, are saved in [`reports/model_evaluation.json`](reports/model_evaluation.json), and rerunning the script reproduces them exactly (fixed random seed).
 
-### Initial Random Train/Test Split
-
-An initial stratified 80/20 train/test split produced exceptionally high classification performance:
+### 1. Random Stratified 80/20 Split
 
 | Metric | Anomaly Class Result |
 |---|---:|
@@ -231,32 +229,30 @@ An initial stratified 80/20 train/test split produced exceptionally high classif
 | ROC-AUC | 1.0000 |
 | Average Precision | 0.9993 |
 
-However, further investigation identified substantial overlap in feature patterns between the training and test datasets. Approximately **99.95% of test records contained feature patterns already observed during training.**
+These results look near-perfect, but **99.95% of test rows had a feature pattern that also appeared in training**. A random split mostly tests the model on patterns it has already seen, so it overstates how well the model handles new behavior.
 
-This raised concerns about whether the random split adequately measured the model's ability to generalize to previously unseen patterns.
+### 2. Pattern-Separated 5-Fold Validation
 
-### Pattern-Separated Validation
+To test generalization, `StratifiedGroupKFold` groups rows by their exact feature pattern, so no pattern appears in both training and validation.
 
-To investigate generalization, additional five-fold validation experiments were conducted using `StratifiedGroupKFold`, grouping records by their unique numerical feature patterns.
+| Fold | Rows | Precision | Recall | F1 | ROC-AUC | Avg. Precision |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 303,773 | 1.06% | 95.99% | 0.0211 | 0.8598 | 0.8595 |
+| 2 | 99,897 | 3.37% | 99.91% | 0.0652 | 0.9919 | 0.9601 |
+| 3 | 57,130 | 75.27% | 99.79% | 0.8582 | 0.9990 | 0.9981 |
+| 4 | 57,130 | 98.77% | 99.94% | 0.9935 | 0.9991 | 0.9881 |
+| 5 | 57,131 | 93.48% | 99.97% | 0.9661 | 0.9998 | 0.9963 |
+| **Mean** | | **54.39%** | **99.12%** | **0.5808** | **0.9699** | **0.9604** |
 
-The grouped validation experiments revealed substantial variation in anomaly-class precision across folds:
+Fold sizes differ because whole pattern groups are kept together, and a few very common patterns cover many blocks.
 
-- Lowest fold precision: approximately 1.06%.
-- Highest fold precision: approximately 98.77%.
-- Mean fold ROC-AUC: approximately 0.9699.
-- Mean fold Average Precision: approximately 0.9604.
+### What the Results Show
 
-The results demonstrate that model performance was sensitive to the distribution of feature patterns and anomaly prevalence across validation folds.
+- **Recall stays high (96–100%) on unseen patterns.** The model rarely misses a real anomaly.
+- **Precision varies widely (1%–99%).** On some unseen patterns the model raises many false alarms at the default 0.5 threshold, even though its ranking quality stays good (mean ROC-AUC 0.97).
+- **The random split hides this.** Its near-perfect scores come largely from pattern overlap between training and test data.
 
-The fold sizes and class distributions also varied considerably because of the distribution of feature-pattern groups.
-
-### Evaluation Conclusion
-
-The initial random split produced excellent metrics, but the pattern-separated experiments revealed important generalization limitations.
-
-The Random Forest classifier remains experimental. Further work is needed on feature engineering, validation strategies, and model evaluation before considering production use.
-
-**Reproducibility note:** The figures above come from exploratory experiments during development. Run `scripts/evaluate_model.py` (see [Reproducing the Model Evaluation](#reproducing-the-model-evaluation)) to regenerate both evaluations from scratch. It saves every metric, fold by fold, to `reports/model_evaluation.json`.
+The Random Forest remains experimental. Next steps include threshold tuning, richer features (such as event order and timing), and testing other models before any production use.
 
 ## HDFS Benchmark Dataset
 
@@ -346,6 +342,9 @@ incident-management-root-cause-analysis/
 ├── examples/
 │   ├── sample_application_log.txt
 │   └── sample_incident_report.json
+│
+├── reports/
+│   └── model_evaluation.json
 │
 ├── tests/
 │   ├── test_incidents.py

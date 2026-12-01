@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-12-01T00:25:23+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.4",
+    "random_state": 42
+  },
+  "dataset": {
+    "blocks": 575061,
+    "anomalies": 16838,
+    "features": [
+      "log_count",
+      "info_count",
+      "warn_count",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E24",
+      "E25",
+      "E26",
+      "E27",
+      "E28",
+      "E29"
+    ]
+  },
+  "model": "RandomForestClassifier(n_estimators=200, class_weight='balanced')",
+  "random_split": {
+    "rows": 115013,
+    "anomalies": 3368,
+    "precision": 0.9958604376108812,
+    "recall": 1.0,
+    "f1": 0.9979259259259259,
+    "roc_auc": 0.9999894846119503,
+    "average_precision": 0.9993394973657739,
+    "confusion_matrix": {
+      "tn": 111631,
+      "fp": 14,
+      "fn": 0,
+      "tp": 3368
+    },
+    "test_pattern_overlap_with_train": 0.9994957091807013
+  },
+  "pattern_separated_validation": {
+    "n_splits": 5,
+    "unique_patterns": 589,
+    "folds": [
+      {
+        "rows": 303773,
+        "anomalies": 3367,
+        "precision": 0.010644254013002325,
+        "recall": 0.9599049599049599,
+        "f1": 0.021055031677008517,
+        "roc_auc": 0.8598027550878027,
+        "average_precision": 0.8595421019178725,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 300406,
+          "fn": 135,
+          "tp": 3232
+        },
+        "fold": 1,
+        "test_pattern_overlap_with_train": 0.0
+      },
+      {
+        "rows": 99897,
+        "anomalies": 3367,
+        "precision": 0.033675696238012295,
+        "recall": 0.9991089991089991,
+        "f1": 0.06515528611963858,
+        "roc_auc": 0.9919001945470401,
+        "average_precision": 0.9601086429253245,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 96530,
+          "fn": 3,
+          "tp": 3364
+        },
+        "fold": 2,
+        "test_pattern_overlap_with_train": 0.0
+      },
+      {
+        "rows": 57130,
+        "anomalies": 3368,
+        "precision": 0.7527435610302352,
+        "recall": 0.9979216152019003,
+        "f1": 0.8581641771990297,
+        "roc_auc": 0.9989795654967735,
+        "average_precision": 0.9981304772487057,
+        "confusion_matrix": {
+          "tn": 52658,
+          "fp": 1104,
+          "fn": 7,
+          "tp": 3361
+        },
+        "fold": 3,
+        "test_pattern_overlap_with_train": 0.0
+      },
+      {
+        "rows": 57130,
+        "anomalies": 3368,
+        "precision": 0.9876760563380281,
+        "recall": 0.9994061757719715,
+        "f1": 0.9935064935064936,
+        "roc_auc": 0.9991191686443134,
+        "average_precision": 0.9881343645212335,
+        "confusion_matrix": {
+          "tn": 53720,
+          "fp": 42,
+          "fn": 2,
+          "tp": 3366
+        },
+        "fold": 4,
+        "test_pattern_overlap_with_train": 0.0
+      },
+      {
+        "rows": 57131,
+        "anomalies": 3368,
+        "precision": 0.9347584675180455,
+        "recall": 0.9997030878859857,
+        "f1": 0.9661406025824965,
+        "roc_auc": 0.9998147964920201,
+        "average_precision": 0.9962554803619188,
+        "confusion_matrix": {
+          "tn": 53528,
+          "fp": 235,
+          "fn": 1,
+          "tp": 3367
+        },
+        "fold": 5,
+        "test_pattern_overlap_with_train": 0.0
+      }
+    ],
+    "summary": {
+      "precision": {
+        "mean": 0.5438996070274646,
+        "min": 0.010644254013002325,
+        "max": 0.9876760563380281
+      },
+      "recall": {
+        "mean": 0.9912089675747634,
+        "min": 0.9599049599049599,
+        "max": 0.9997030878859857
+      },
+      "f1": {
+        "mean": 0.5808043182169333,
+        "min": 0.021055031677008517,
+        "max": 0.9935064935064936
+      },
+      "roc_auc": {
+        "mean": 0.96992329605359,
+        "min": 0.8598027550878027,
+        "max": 0.9998147964920201
+      },
+      "average_precision": {
+        "mean": 0.960434213395011,
+        "min": 0.8595421019178725,
+        "max": 0.9981304772487057
+      }
+    }
+  },
+  "runtime_seconds": 58.5
+}
