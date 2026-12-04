@@ -9,14 +9,14 @@
     {
       "feature": "E20",
       "description": "Unexpected error trying to delete block BlockInfo not found in volumeMap",
-      "anomalies": 4507,
-      "share": 0.2677
+      "anomalies": 4542,
+      "share": 0.2697
     },
     {
       "feature": "E16",
       "description": ":Transmitted block to",
-      "anomalies": 3275,
-      "share": 0.1945
+      "anomalies": 3291,
+      "share": 0.1955
     },
     {
       "feature": "E7",
@@ -33,8 +33,8 @@
     {
       "feature": "E28",
       "description": "BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file",
-      "anomalies": 1222,
-      "share": 0.0726
+      "anomalies": 1239,
+      "share": 0.0736
     },
     {
       "feature": "E27",
@@ -51,8 +51,8 @@
     {
       "feature": "E6",
       "description": "Received block src: dest: of size",
-      "anomalies": 45,
-      "share": 0.0027
+      "anomalies": 48,
+      "share": 0.0029
     },
     {
       "feature": "E29",
@@ -99,7 +99,7 @@
       "anomalies": 6181
     },
     {
-      "kind": "ABOVE_NORMAL_RANGE",
+      "kind": "RARE_IN_NORMAL",
       "feature": "E20",
       "anomalies": 5126
     },
@@ -109,12 +109,12 @@
       "anomalies": 4680
     },
     {
-      "kind": "ABOVE_NORMAL_RANGE",
+      "kind": "RARE_IN_NORMAL",
       "feature": "E18",
       "anomalies": 3492
     },
     {
-      "kind": "ABOVE_NORMAL_RANGE",
+      "kind": "RARE_IN_NORMAL",
       "feature": "E25",
       "anomalies": 3492
     },
@@ -124,12 +124,12 @@
       "anomalies": 3476
     },
     {
-      "kind": "ABOVE_NORMAL_RANGE",
+      "kind": "RARE_IN_NORMAL",
       "feature": "E16",
       "anomalies": 3465
     },
     {
-      "kind": "ABOVE_NORMAL_RANGE",
+      "kind": "RARE_IN_NORMAL",
       "feature": "E6",
       "anomalies": 3465
     },
@@ -207,12 +207,12 @@
       "findings": [
         {
           "feature": "E28",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 1.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks."
         },
         {
@@ -233,42 +233,42 @@
       "findings": [
         {
           "feature": "E16",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E18",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E25",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E6",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 9.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E6 \"Received block src: dest: of size\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
@@ -289,12 +289,12 @@
       "findings": [
         {
           "feature": "E28",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 1.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks."
         },
         {
@@ -371,42 +371,42 @@
       "findings": [
         {
           "feature": "E16",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E18",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E25",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E6",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 9.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E6 \"Received block src: dest: of size\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
@@ -483,42 +483,42 @@
       "findings": [
         {
           "feature": "E16",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E18",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E25",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 5.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
           "feature": "E6",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 9.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E6 \"Received block src: dest: of size\" appeared 1 time; it appears in only 0.32% of normal blocks."
         },
         {
@@ -539,12 +539,12 @@
       "findings": [
         {
           "feature": "E27",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 1.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks."
         }
       ]
@@ -555,12 +555,12 @@
       "findings": [
         {
           "feature": "E27",
-          "kind": "ABOVE_NORMAL_RANGE",
+          "kind": "RARE_IN_NORMAL",
           "observed": 1.0,
           "normal_median": 0.0,
           "normal_p99": 0.0,
           "normal_max": 1.0,
-          "score": 20.0,
+          "score": 80.693,
           "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks."
         }
       ]

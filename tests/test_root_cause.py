@@ -196,3 +196,16 @@ def test_event_descriptions_make_messages_readable(tmp_path):
 
     assert descriptions["E1"] == "Adding an already existing block"
     assert 'E1 "Adding an already existing block"' in findings[0].message
+
+
+def test_event_rare_in_normal_blocks_is_a_strong_signal():
+    # E2 appears in 1 of 200 normal blocks (0.5%).
+    X = np.array([[1 if i == 0 else 0] for i in range(200)], dtype=np.float32)
+    y = np.zeros(len(X))
+    profile = build_baseline(X, y, ["E2"])
+
+    findings = explain_block([3], ["E2"], profile)
+
+    assert findings[0].kind == "RARE_IN_NORMAL"
+    assert "0.50% of normal blocks" in findings[0].message
+    assert flag_mask(np.array([[3]]), ["E2"], profile).tolist() == [True]

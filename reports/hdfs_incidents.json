@@ -1,0 +1,1397 @@
+{
+  "summary": {
+    "total_incidents": 16,
+    "high_severity": 7,
+    "medium_severity": 9,
+    "low_severity": 0,
+    "total_errors": 16838,
+    "affected_pipelines": 1
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-HDFS-0001",
+      "title": "Event rarely seen in normal blocks: E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 4542,
+      "error_code": "E20:RARE_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:35:21",
+      "last_seen": "2008-11-11 10:02:18",
+      "root_cause": {
+        "kind": "RARE_IN_NORMAL",
+        "feature": "E20",
+        "description": "Unexpected error trying to delete block BlockInfo not found in volumeMap"
+      },
+      "related_findings": [
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "warn_count",
+          "blocks": 103,
+          "share": 0.0227
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "log_count",
+          "blocks": 55,
+          "share": 0.0121
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E4",
+          "blocks": 39,
+          "share": 0.0086
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 32,
+          "share": 0.007
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "info_count",
+          "blocks": 31,
+          "share": 0.0068
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-11 04:39:26",
+          "block_id": "blk_-1038022846623317329",
+          "message": "E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\" appeared 1 time; it appears in only 0.04% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 03:31:23",
+          "block_id": "blk_-1102540618972030291",
+          "message": "E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\" appeared 1 time; it appears in only 0.04% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 03:35:50",
+          "block_id": "blk_-1154108739464586907",
+          "message": "E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\" appeared 1 time; it appears in only 0.04% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-09 21:31:23",
+          "block_id": "blk_-1175027132744034677",
+          "message": "E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\" appeared 1 time; it appears in only 0.04% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 03:33:03",
+          "block_id": "blk_-1256413510854883372",
+          "message": "E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\" appeared 1 time; it appears in only 0.04% of normal blocks.",
+          "other_findings": []
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0002",
+      "title": "Event rarely seen in normal blocks: E16 \":Transmitted block to\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 3291,
+      "error_code": "E16:RARE_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:45:15",
+      "last_seen": "2008-11-11 11:07:21",
+      "root_cause": {
+        "kind": "RARE_IN_NORMAL",
+        "feature": "E16",
+        "description": ":Transmitted block to"
+      },
+      "related_findings": [
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 3291,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 3291,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E6",
+          "blocks": 3291,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 3291,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E5",
+          "blocks": 3291,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-10 01:14:23",
+          "block_id": "blk_-1009207079038502874",
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 05:13:48",
+          "block_id": "blk_-1013257026675853438",
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:39:37",
+          "block_id": "blk_-101482901886772364",
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 05:24:50",
+          "block_id": "blk_-1021695699039097568",
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E20 \"Unexpected error trying to delete block BlockInfo not found in volumeMap\" appeared 1 time; it appears in only 0.04% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 12:36:06",
+          "block_id": "blk_-1022089499698905472",
+          "message": "E16 \":Transmitted block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 2 times; it appears in only 0.32% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0003",
+      "title": "Event never seen in normal blocks: E7 \"writeBlock received exception\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 3253,
+      "error_code": "E7:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:35:33",
+      "last_seen": "2008-11-11 10:59:40",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E7",
+        "description": "writeBlock received exception"
+      },
+      "related_findings": [
+        {
+          "kind": "MISSING_EXPECTED",
+          "feature": "E26",
+          "blocks": 3251,
+          "share": 0.9994
+        },
+        {
+          "kind": "MISSING_EXPECTED",
+          "feature": "E9",
+          "blocks": 3251,
+          "share": 0.9994
+        },
+        {
+          "kind": "BELOW_NORMAL_RANGE",
+          "feature": "info_count",
+          "blocks": 3241,
+          "share": 0.9963
+        },
+        {
+          "kind": "BELOW_NORMAL_RANGE",
+          "feature": "log_count",
+          "blocks": 3241,
+          "share": 0.9963
+        },
+        {
+          "kind": "BELOW_NORMAL_RANGE",
+          "feature": "E5",
+          "blocks": 3241,
+          "share": 0.9963
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-11 08:17:14",
+          "block_id": "blk_-1000723577943457888",
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 01:04:51",
+          "block_id": "blk_-1013481023655112960",
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 23:04:39",
+          "block_id": "blk_-1017804025702912317",
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 01:09:58",
+          "block_id": "blk_-1020948287494326961",
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 06:30:23",
+          "block_id": "blk_-1025005661735286473",
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0004",
+      "title": "Expected event missing: E11 \"PacketResponder for block terminating\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 2950,
+      "error_code": "E11:MISSING_EXPECTED",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:38:10",
+      "last_seen": "2008-11-11 10:59:11",
+      "root_cause": {
+        "kind": "MISSING_EXPECTED",
+        "feature": "E11",
+        "description": "PacketResponder for block terminating"
+      },
+      "related_findings": [
+        {
+          "kind": "MISSING_EXPECTED",
+          "feature": "E26",
+          "blocks": 2950,
+          "share": 1.0
+        },
+        {
+          "kind": "MISSING_EXPECTED",
+          "feature": "E9",
+          "blocks": 2950,
+          "share": 1.0
+        },
+        {
+          "kind": "BELOW_NORMAL_RANGE",
+          "feature": "info_count",
+          "blocks": 2950,
+          "share": 1.0
+        },
+        {
+          "kind": "BELOW_NORMAL_RANGE",
+          "feature": "log_count",
+          "blocks": 2950,
+          "share": 1.0
+        },
+        {
+          "kind": "BELOW_NORMAL_RANGE",
+          "feature": "E5",
+          "blocks": 2950,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-10 22:38:52",
+          "block_id": "blk_-101140094574068250",
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks.",
+            "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 09:31:06",
+          "block_id": "blk_-1048876773038816655",
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks.",
+            "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 06:33:14",
+          "block_id": "blk_-1055737889421783527",
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks.",
+            "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 21:28:36",
+          "block_id": "blk_-1056146044465516770",
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks.",
+            "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 10:30:37",
+          "block_id": "blk_-1067525758878024752",
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks.",
+            "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0005",
+      "title": "Event rarely seen in normal blocks: E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 1239,
+      "error_code": "E28:RARE_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:35:30",
+      "last_seen": "2008-11-11 11:06:24",
+      "root_cause": {
+        "kind": "RARE_IN_NORMAL",
+        "feature": "E28",
+        "description": "BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file"
+      },
+      "related_findings": [
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 1227,
+          "share": 0.9903
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "info_count",
+          "blocks": 252,
+          "share": 0.2034
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "log_count",
+          "blocks": 219,
+          "share": 0.1768
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E4",
+          "blocks": 22,
+          "share": 0.0178
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "warn_count",
+          "blocks": 22,
+          "share": 0.0178
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-09 21:16:57",
+          "block_id": "blk_-1001299764911418845",
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 00:28:06",
+          "block_id": "blk_-1009284756580063377",
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times."
+          ]
+        },
+        {
+          "timestamp": "2008-11-09 20:38:08",
+          "block_id": "blk_-1018108268208665701",
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 02:03:11",
+          "block_id": "blk_-1022121465581775679",
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times.",
+            "INFO log lines appeared 28 times; normal blocks rarely exceed 27 times."
+          ]
+        },
+        {
+          "timestamp": "2008-11-09 23:54:27",
+          "block_id": "blk_-1032615911332852110",
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": [
+            "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0006",
+      "title": "Event rarely seen in normal blocks: E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 914,
+      "error_code": "E27:RARE_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:48:17",
+      "last_seen": "2008-11-11 11:06:49",
+      "root_cause": {
+        "kind": "RARE_IN_NORMAL",
+        "feature": "E27",
+        "description": "BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size"
+      },
+      "related_findings": [
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "warn_count",
+          "blocks": 26,
+          "share": 0.0284
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "info_count",
+          "blocks": 2,
+          "share": 0.0022
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "log_count",
+          "blocks": 2,
+          "share": 0.0022
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-09 23:37:21",
+          "block_id": "blk_-1014865944005847876",
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-10 01:25:04",
+          "block_id": "blk_-1017453146862072685",
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 07:50:28",
+          "block_id": "blk_-1036135461109137003",
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 03:18:50",
+          "block_id": "blk_-107307484368533938",
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 04:10:44",
+          "block_id": "blk_-108513701611164048",
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks.",
+          "other_findings": []
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0007",
+      "title": "Event never seen in normal blocks: E13 \"Receiving empty packet for block\"",
+      "severity": "HIGH",
+      "pipeline": "hdfs",
+      "error_count": 488,
+      "error_code": "E13:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:45:27",
+      "last_seen": "2008-11-11 11:06:40",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E13",
+        "description": "Receiving empty packet for block"
+      },
+      "related_findings": [
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 17,
+          "share": 0.0348
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 17,
+          "share": 0.0348
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 17,
+          "share": 0.0348
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E6",
+          "blocks": 17,
+          "share": 0.0348
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 17,
+          "share": 0.0348
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-09 21:22:04",
+          "block_id": "blk_-1018884555287540953",
+          "message": "E13 \"Receiving empty packet for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 09:23:03",
+          "block_id": "blk_-1066559417651901357",
+          "message": "E13 \"Receiving empty packet for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-10 11:02:50",
+          "block_id": "blk_-1090282721344949557",
+          "message": "E13 \"Receiving empty packet for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-11 08:21:47",
+          "block_id": "blk_-112289607579117045",
+          "message": "E13 \"Receiving empty packet for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": []
+        },
+        {
+          "timestamp": "2008-11-10 11:33:08",
+          "block_id": "blk_-1196497141956267802",
+          "message": "E13 \"Receiving empty packet for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": []
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0008",
+      "title": "Event rarely seen in normal blocks: E6 \"Received block src: dest: of size\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 48,
+      "error_code": "E6:RARE_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:46:34",
+      "last_seen": "2008-11-11 11:06:16",
+      "root_cause": {
+        "kind": "RARE_IN_NORMAL",
+        "feature": "E6",
+        "description": "Received block src: dest: of size"
+      },
+      "related_findings": [
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 48,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 48,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 48,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 48,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E5",
+          "blocks": 48,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-10 12:37:11",
+          "block_id": "blk_-1133977896176938246",
+          "message": "E6 \"Received block src: dest: of size\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:39:29",
+          "block_id": "blk_-1587103702052638140",
+          "message": "E6 \"Received block src: dest: of size\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:35:26",
+          "block_id": "blk_-2529925264550086872",
+          "message": "E6 \"Received block src: dest: of size\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 08:59:33",
+          "block_id": "blk_-287216126451847314",
+          "message": "E6 \"Received block src: dest: of size\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 07:56:43",
+          "block_id": "blk_-2891794341254261063",
+          "message": "E6 \"Received block src: dest: of size\" appeared 10 times; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 5 times; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 5 times; it appears in only 0.32% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0009",
+      "title": "Event never seen in normal blocks: E29 \"PendingReplicationMonitor timed out block\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 45,
+      "error_code": "E29:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-10 10:39:34",
+      "last_seen": "2008-11-11 09:24:33",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E29",
+        "description": "PendingReplicationMonitor timed out block"
+      },
+      "related_findings": [
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 45,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 45,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 45,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 35,
+          "share": 0.7778
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E6",
+          "blocks": 35,
+          "share": 0.7778
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-10 12:13:19",
+          "block_id": "blk_-1211781722321304892",
+          "message": "E29 \"PendingReplicationMonitor timed out block\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 2 times; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 04:36:23",
+          "block_id": "blk_-1671861573307071474",
+          "message": "E29 \"PendingReplicationMonitor timed out block\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 2 times; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 04:51:57",
+          "block_id": "blk_-1734950946473392399",
+          "message": "E29 \"PendingReplicationMonitor timed out block\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 2 times; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 04:50:55",
+          "block_id": "blk_-1970432071909839194",
+          "message": "E29 \"PendingReplicationMonitor timed out block\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 2 times; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 12:05:43",
+          "block_id": "blk_-2050680036790202655",
+          "message": "E29 \"PendingReplicationMonitor timed out block\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E18 \"Starting thread to transfer block to\" appeared 2 times; it appears in only 0.32% of normal blocks.",
+            "E25 \"BLOCK* ask to replicate to\" appeared 2 times; it appears in only 0.32% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0010",
+      "title": "Event never seen in normal blocks: E14 \"Exception in receiveBlock for block\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 36,
+      "error_code": "E14:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 20:48:22",
+      "last_seen": "2008-11-11 09:16:48",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E14",
+        "description": "Exception in receiveBlock for block"
+      },
+      "related_findings": [
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E7",
+          "blocks": 36,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E8",
+          "blocks": 36,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E10",
+          "blocks": 35,
+          "share": 0.9722
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E6",
+          "blocks": 30,
+          "share": 0.8333
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 30,
+          "share": 0.8333
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-11 03:30:49",
+          "block_id": "blk_-226106057082609912",
+          "message": "E14 \"Exception in receiveBlock for block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 07:00:16",
+          "block_id": "blk_-2448583810301041956",
+          "message": "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 2 times; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 07:04:05",
+          "block_id": "blk_-2850385690817741700",
+          "message": "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 2 times; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 03:30:42",
+          "block_id": "blk_-3126359724254586349",
+          "message": "E14 \"Exception in receiveBlock for block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 03:31:20",
+          "block_id": "blk_-370867073208864215",
+          "message": "E14 \"Exception in receiveBlock for block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0011",
+      "title": "Event rarely seen in normal blocks: E18 \"Starting thread to transfer block to\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 9,
+      "error_code": "E18:RARE_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-10 10:36:54",
+      "last_seen": "2008-11-11 09:16:55",
+      "root_cause": {
+        "kind": "RARE_IN_NORMAL",
+        "feature": "E18",
+        "description": "Starting thread to transfer block to"
+      },
+      "related_findings": [
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 9,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-11 09:06:17",
+          "block_id": "blk_-1791865405548036877",
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 04:50:20",
+          "block_id": "blk_-4083633823510989080",
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:40:13",
+          "block_id": "blk_-6216910833330798978",
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 08:08:29",
+          "block_id": "blk_2429961036831384938",
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 04:56:44",
+          "block_id": "blk_3677195795840632685",
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+          "other_findings": [
+            "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0012",
+      "title": "Event never seen in normal blocks: E17 \":Failed to transfer to got\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 8,
+      "error_code": "E17:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 21:11:58",
+      "last_seen": "2008-11-11 02:32:10",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E17",
+        "description": ":Failed to transfer to got"
+      },
+      "related_findings": [
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E7",
+          "blocks": 8,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 8,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 8,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E5",
+          "blocks": 8,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "warn_count",
+          "blocks": 1,
+          "share": 0.125
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-10 10:41:13",
+          "block_id": "blk_-1292779714385604878",
+          "message": "E17 \":Failed to transfer to got\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 01:24:11",
+          "block_id": "blk_-2942077810471468030",
+          "message": "E17 \":Failed to transfer to got\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 11:58:36",
+          "block_id": "blk_-8122638974387556519",
+          "message": "E17 \":Failed to transfer to got\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:40:41",
+          "block_id": "blk_3311461718180475343",
+          "message": "E17 \":Failed to transfer to got\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-09 21:18:27",
+          "block_id": "blk_5862064168004546076",
+          "message": "E17 \":Failed to transfer to got\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0013",
+      "title": "Event never seen in normal blocks: E1 \"Adding an already existing block\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 5,
+      "error_code": "E1:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-11 04:36:16",
+      "last_seen": "2008-11-11 09:17:39",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E1",
+        "description": "Adding an already existing block"
+      },
+      "related_findings": [
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E10",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E11",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E5",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E15",
+          "blocks": 4,
+          "share": 0.8
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 2,
+          "share": 0.4
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-11 04:36:16",
+          "block_id": "blk_-2074647664485597823",
+          "message": "E1 \"Adding an already existing block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E15 \"Changing block file offset of block from to meta file offset to\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 04:38:10",
+          "block_id": "blk_-7052911997539087826",
+          "message": "E1 \"Adding an already existing block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E19 \"Reopen Block\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 06:58:07",
+          "block_id": "blk_5697572983288390847",
+          "message": "E1 \"Adding an already existing block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E15 \"Changing block file offset of block from to meta file offset to\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 07:35:06",
+          "block_id": "blk_6647747942787068087",
+          "message": "E1 \"Adding an already existing block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E15 \"Changing block file offset of block from to meta file offset to\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 07:36:04",
+          "block_id": "blk_9176263204797010146",
+          "message": "E1 \"Adding an already existing block\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E15 \"Changing block file offset of block from to meta file offset to\" appeared 2 times; it never appears in normal blocks.",
+            "E10 \"PacketResponder Exception\" appeared 1 time; it never appears in normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0014",
+      "title": "Event never seen in normal blocks: E10 \"PacketResponder Exception\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 5,
+      "error_code": "E10:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-09 21:03:46",
+      "last_seen": "2008-11-11 09:02:13",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E10",
+        "description": "PacketResponder Exception"
+      },
+      "related_findings": [
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E14",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E7",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E15",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 5,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 5,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-09 23:44:44",
+          "block_id": "blk_-4567777441263358151",
+          "message": "E10 \"PacketResponder Exception\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 07:04:18",
+          "block_id": "blk_2832388045942608634",
+          "message": "E10 \"PacketResponder Exception\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-11 06:58:11",
+          "block_id": "blk_377785190538046925",
+          "message": "E10 \"PacketResponder Exception\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-09 21:03:46",
+          "block_id": "blk_3858821904894294369",
+          "message": "E10 \"PacketResponder Exception\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 01:57:59",
+          "block_id": "blk_8085135783040518166",
+          "message": "E10 \"PacketResponder Exception\" appeared 3 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E14 \"Exception in receiveBlock for block\" appeared 3 times; it never appears in normal blocks.",
+            "E7 \"writeBlock received exception\" appeared 3 times; it never appears in normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0015",
+      "title": "Event never seen in normal blocks: E24 \"BLOCK* Removing block from neededReplications as it does not belong to any file\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 4,
+      "error_code": "E24:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-10 10:32:04",
+      "last_seen": "2008-11-10 22:24:00",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E24",
+        "description": "BLOCK* Removing block from neededReplications as it does not belong to any file"
+      },
+      "related_findings": [
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 4,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E18",
+          "blocks": 4,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E25",
+          "blocks": 4,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E6",
+          "blocks": 4,
+          "share": 1.0
+        },
+        {
+          "kind": "ABOVE_NORMAL_RANGE",
+          "feature": "E26",
+          "blocks": 4,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-10 10:33:11",
+          "block_id": "blk_-3530301067936445915",
+          "message": "E24 \"BLOCK* Removing block from neededReplications as it does not belong to any file\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:32:04",
+          "block_id": "blk_-8590003046192319107",
+          "message": "E24 \"BLOCK* Removing block from neededReplications as it does not belong to any file\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 10:32:10",
+          "block_id": "blk_3570750915105748881",
+          "message": "E24 \"BLOCK* Removing block from neededReplications as it does not belong to any file\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        },
+        {
+          "timestamp": "2008-11-10 21:02:09",
+          "block_id": "blk_4817120834356969274",
+          "message": "E24 \"BLOCK* Removing block from neededReplications as it does not belong to any file\" appeared 1 time; it never appears in normal blocks.",
+          "other_findings": [
+            "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks.",
+            "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-HDFS-0016",
+      "title": "Event never seen in normal blocks: E12 \":Exception writing block to mirror\"",
+      "severity": "MEDIUM",
+      "pipeline": "hdfs",
+      "error_count": 1,
+      "error_code": "E12:UNSEEN_IN_NORMAL",
+      "status": "OPEN",
+      "first_seen": "2008-11-11 03:30:49",
+      "last_seen": "2008-11-11 03:38:50",
+      "root_cause": {
+        "kind": "UNSEEN_IN_NORMAL",
+        "feature": "E12",
+        "description": ":Exception writing block to mirror"
+      },
+      "related_findings": [
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E14",
+          "blocks": 1,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E15",
+          "blocks": 1,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E7",
+          "blocks": 1,
+          "share": 1.0
+        },
+        {
+          "kind": "UNSEEN_IN_NORMAL",
+          "feature": "E10",
+          "blocks": 1,
+          "share": 1.0
+        },
+        {
+          "kind": "RARE_IN_NORMAL",
+          "feature": "E16",
+          "blocks": 1,
+          "share": 1.0
+        }
+      ],
+      "evidence": [
+        {
+          "timestamp": "2008-11-11 03:30:49",
+          "block_id": "blk_-6129683979428294672",
+          "message": "E12 \":Exception writing block to mirror\" appeared 2 times; it never appears in normal blocks.",
+          "other_findings": [
+            "E14 \"Exception in receiveBlock for block\" appeared 2 times; it never appears in normal blocks.",
+            "E15 \"Changing block file offset of block from to meta file offset to\" appeared 2 times; it never appears in normal blocks."
+          ]
+        }
+      ]
+    }
+  ]
+}

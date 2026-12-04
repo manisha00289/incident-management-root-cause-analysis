@@ -11,24 +11,26 @@ DATA_DIR = PROJECT_ROOT / "data"
 DATABASE_FILE = DATA_DIR / "incidents.db"
 
 
-def get_connection():
+def get_connection(database_file=None):
     """Create and return a connection to the SQLite database."""
 
-    # Make sure the data folder exists
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    database_file = Path(database_file) if database_file else DATABASE_FILE
+
+    # Make sure the database folder exists
+    database_file.parent.mkdir(parents=True, exist_ok=True)
 
     # Connect to the database
-    connection = sqlite3.connect(DATABASE_FILE)
+    connection = sqlite3.connect(database_file)
 
     # Allow database rows to be accessed by column name
     connection.row_factory = sqlite3.Row
 
     return connection
 
-def initialize_database():
+def initialize_database(database_file=None):
     """Create the incidents table if it does not already exist."""
 
-    connection = get_connection()
+    connection = get_connection(database_file)
 
     try:
         connection.execute("""
@@ -53,11 +55,11 @@ def initialize_database():
         connection.close()
 
 
-def save_incidents(incidents):
+def save_incidents(incidents, database_file=None):
     """Save incidents to the SQLite database."""
 
-    initialize_database()
-    connection = get_connection()
+    initialize_database(database_file)
+    connection = get_connection(database_file)
 
     try:
         connection.executemany(
@@ -95,6 +97,23 @@ def save_incidents(incidents):
 
         connection.commit()
         print(f"Saved {len(incidents)} incident(s) to SQLite.")
+
+    finally:
+        connection.close()
+
+
+def delete_incidents_for_pipeline(pipeline, database_file=None):
+    """Remove all incidents for one pipeline, so a rerun starts clean."""
+
+    initialize_database(database_file)
+    connection = get_connection(database_file)
+
+    try:
+        cursor = connection.execute(
+            "DELETE FROM incidents WHERE pipeline = ?", (pipeline,)
+        )
+        connection.commit()
+        return cursor.rowcount
 
     finally:
         connection.close()

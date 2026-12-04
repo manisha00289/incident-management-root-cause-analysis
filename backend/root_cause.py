@@ -13,6 +13,7 @@ An explanation lists the features of one block that fall outside the
 normal range, ranked by how unusual they are (strongest signal first):
 
 - UNSEEN_IN_NORMAL: an event that never appears in any normal block.
+- RARE_IN_NORMAL: an event that appears in under 1% of normal blocks.
 - MISSING_EXPECTED: an event that appears in almost every normal block
   but is absent here.
 - ABOVE_NORMAL_RANGE: a count above the 99th percentile of normal blocks.
@@ -31,6 +32,9 @@ PERCENTILES = (1, 50, 95, 99)
 
 # An event this common in normal blocks is "expected" in every block.
 EXPECTED_PRESENCE_RATE = 0.95
+
+# An event this uncommon in normal blocks is a strong signal when present.
+RARE_PRESENCE_RATE = 0.01
 
 FRIENDLY_NAMES = {
     "log_count": "total log lines",
@@ -226,6 +230,15 @@ def check_feature(
             "UNSEEN_IN_NORMAL",
             100 + math.log1p(observed),
             f"{label} appeared {_times(observed)}; it never appears in normal blocks.",
+        )
+
+    # Seen in a few normal blocks only: still a strong signal.
+    if stats.presence_rate < RARE_PRESENCE_RATE and observed > stats.p99:
+        return finding(
+            "RARE_IN_NORMAL",
+            80 + math.log1p(observed),
+            f"{label} appeared {_times(observed)}; it appears in only "
+            f"{_share(stats.presence_rate)} of normal blocks.",
         )
 
     # Present in almost every normal block, but missing here.
