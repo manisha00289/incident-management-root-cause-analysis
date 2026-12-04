@@ -1,0 +1,569 @@
+{
+  "anomalous_blocks": 16838,
+  "anomalies_explained": 16838,
+  "anomaly_coverage": 1.0,
+  "normal_blocks": 558223,
+  "normal_blocks_flagged": 7684,
+  "normal_flag_rate": 0.0138,
+  "top_root_causes": [
+    {
+      "feature": "E20",
+      "description": "Unexpected error trying to delete block BlockInfo not found in volumeMap",
+      "anomalies": 4507,
+      "share": 0.2677
+    },
+    {
+      "feature": "E16",
+      "description": ":Transmitted block to",
+      "anomalies": 3275,
+      "share": 0.1945
+    },
+    {
+      "feature": "E7",
+      "description": "writeBlock received exception",
+      "anomalies": 3253,
+      "share": 0.1932
+    },
+    {
+      "feature": "E11",
+      "description": "PacketResponder for block terminating",
+      "anomalies": 2950,
+      "share": 0.1752
+    },
+    {
+      "feature": "E28",
+      "description": "BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file",
+      "anomalies": 1222,
+      "share": 0.0726
+    },
+    {
+      "feature": "E27",
+      "description": "BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size",
+      "anomalies": 914,
+      "share": 0.0543
+    },
+    {
+      "feature": "E13",
+      "description": "Receiving empty packet for block",
+      "anomalies": 488,
+      "share": 0.029
+    },
+    {
+      "feature": "E6",
+      "description": "Received block src: dest: of size",
+      "anomalies": 45,
+      "share": 0.0027
+    },
+    {
+      "feature": "E29",
+      "description": "PendingReplicationMonitor timed out block",
+      "anomalies": 45,
+      "share": 0.0027
+    },
+    {
+      "feature": "E14",
+      "description": "Exception in receiveBlock for block",
+      "anomalies": 36,
+      "share": 0.0021
+    }
+  ],
+  "most_common_findings": [
+    {
+      "kind": "MISSING_EXPECTED",
+      "feature": "E26",
+      "anomalies": 6207
+    },
+    {
+      "kind": "MISSING_EXPECTED",
+      "feature": "E9",
+      "anomalies": 6207
+    },
+    {
+      "kind": "BELOW_NORMAL_RANGE",
+      "feature": "info_count",
+      "anomalies": 6193
+    },
+    {
+      "kind": "BELOW_NORMAL_RANGE",
+      "feature": "log_count",
+      "anomalies": 6193
+    },
+    {
+      "kind": "BELOW_NORMAL_RANGE",
+      "feature": "E5",
+      "anomalies": 6191
+    },
+    {
+      "kind": "MISSING_EXPECTED",
+      "feature": "E11",
+      "anomalies": 6181
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E20",
+      "anomalies": 5126
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E26",
+      "anomalies": 4680
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E18",
+      "anomalies": 3492
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E25",
+      "anomalies": 3492
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E5",
+      "anomalies": 3476
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E16",
+      "anomalies": 3465
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E6",
+      "anomalies": 3465
+    },
+    {
+      "kind": "ABOVE_NORMAL_RANGE",
+      "feature": "E21",
+      "anomalies": 3403
+    },
+    {
+      "kind": "UNSEEN_IN_NORMAL",
+      "feature": "E7",
+      "anomalies": 3303
+    }
+  ],
+  "examples": [
+    {
+      "block_id": "blk_-1000723577943457888",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E7",
+          "kind": "UNSEEN_IN_NORMAL",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 0.0,
+          "score": 100.693,
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks."
+        },
+        {
+          "feature": "E11",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 3.0,
+          "score": 60.0,
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "E26",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 60.0,
+          "message": "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "E9",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 3.0,
+          "score": 60.0,
+          "message": "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "info_count",
+          "kind": "BELOW_NORMAL_RANGE",
+          "observed": 4.0,
+          "normal_median": 19.0,
+          "normal_p99": 27.0,
+          "normal_max": 280.0,
+          "score": 16.923,
+          "message": "INFO log lines appeared only 4 times; normal blocks have at least 13 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1001299764911418845",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E28",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 1.0,
+          "score": 20.0,
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks."
+        },
+        {
+          "feature": "E26",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 4.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 13.333,
+          "message": "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1009207079038502874",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E16",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E18",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E25",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E6",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 9.0,
+          "score": 20.0,
+          "message": "E6 \"Received block src: dest: of size\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E21",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 4.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 13.333,
+          "message": "E21 \"Deleting block file\" appeared 4 times; normal blocks rarely exceed 3 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1009284756580063377",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E28",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 1.0,
+          "score": 20.0,
+          "message": "E28 \"BLOCK* NameSystem addStoredBlock: addStoredBlock request received for on size But it does not belong to any file\" appeared 1 time; it appears in only under 0.01% of normal blocks."
+        },
+        {
+          "feature": "E26",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 4.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 13.333,
+          "message": "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 4 times; normal blocks rarely exceed 3 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-101140094574068250",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E11",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 3.0,
+          "score": 60.0,
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "E26",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 60.0,
+          "message": "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "E9",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 3.0,
+          "score": 60.0,
+          "message": "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "info_count",
+          "kind": "BELOW_NORMAL_RANGE",
+          "observed": 2.0,
+          "normal_median": 19.0,
+          "normal_p99": 27.0,
+          "normal_max": 280.0,
+          "score": 18.462,
+          "message": "INFO log lines appeared only 2 times; normal blocks have at least 13 times."
+        },
+        {
+          "feature": "log_count",
+          "kind": "BELOW_NORMAL_RANGE",
+          "observed": 2.0,
+          "normal_median": 19.0,
+          "normal_p99": 32.0,
+          "normal_max": 298.0,
+          "score": 18.462,
+          "message": "total log lines appeared only 2 times; normal blocks have at least 13 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1013257026675853438",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E16",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E18",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E25",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E6",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 9.0,
+          "score": 20.0,
+          "message": "E6 \"Received block src: dest: of size\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E26",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 5.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 16.667,
+          "message": "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" appeared 5 times; normal blocks rarely exceed 3 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1013481023655112960",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E7",
+          "kind": "UNSEEN_IN_NORMAL",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 0.0,
+          "score": 100.693,
+          "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks."
+        },
+        {
+          "feature": "E11",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 3.0,
+          "score": 60.0,
+          "message": "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "E26",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 60.0,
+          "message": "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "E9",
+          "kind": "MISSING_EXPECTED",
+          "observed": 0.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 3.0,
+          "score": 60.0,
+          "message": "E9 \"Received block of size from\" is missing; it appears in 100% of normal blocks."
+        },
+        {
+          "feature": "info_count",
+          "kind": "BELOW_NORMAL_RANGE",
+          "observed": 4.0,
+          "normal_median": 19.0,
+          "normal_p99": 27.0,
+          "normal_max": 280.0,
+          "score": 16.923,
+          "message": "INFO log lines appeared only 4 times; normal blocks have at least 13 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-101482901886772364",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E16",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E16 \":Transmitted block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E18",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E18 \"Starting thread to transfer block to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E25",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 5.0,
+          "score": 20.0,
+          "message": "E25 \"BLOCK* ask to replicate to\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E6",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 9.0,
+          "score": 20.0,
+          "message": "E6 \"Received block src: dest: of size\" appeared 1 time; it appears in only 0.32% of normal blocks."
+        },
+        {
+          "feature": "E21",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 4.0,
+          "normal_median": 3.0,
+          "normal_p99": 3.0,
+          "normal_max": 12.0,
+          "score": 13.333,
+          "message": "E21 \"Deleting block file\" appeared 4 times; normal blocks rarely exceed 3 times."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1014865944005847876",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E27",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 1.0,
+          "score": 20.0,
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks."
+        }
+      ]
+    },
+    {
+      "block_id": "blk_-1017453146862072685",
+      "label": "Anomaly",
+      "findings": [
+        {
+          "feature": "E27",
+          "kind": "ABOVE_NORMAL_RANGE",
+          "observed": 1.0,
+          "normal_median": 0.0,
+          "normal_p99": 0.0,
+          "normal_max": 1.0,
+          "score": 20.0,
+          "message": "E27 \"BLOCK* NameSystem addStoredBlock: Redundant addStoredBlock request received for on size\" appeared 1 time; it appears in only under 0.01% of normal blocks."
+        }
+      ]
+    }
+  ]
+}

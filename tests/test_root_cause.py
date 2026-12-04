@@ -87,3 +87,112 @@ def test_save_and_load_round_trip(tmp_path):
 
     assert isinstance(loaded, BaselineProfile)
     assert loaded == profile
+
+
+# ---------------------------------------------------------------------------
+# Step 2: explanations
+# ---------------------------------------------------------------------------
+
+from backend.root_cause import (  # noqa: E402
+    check_feature,
+    explain_block,
+    flag_mask,
+    load_event_descriptions,
+)
+
+EXPLAIN_FEATURES = ["log_count", "E1", "E5", "E9"]
+
+
+def make_profile():
+    # 100 normal blocks:
+    # - log_count between 10 and 20
+    # - E1 never appears
+    # - E5 appears 3 times in every block
+    # - E9 appears 3 times in every block
+    rng = np.random.default_rng(0)
+    rows = [[rng.integers(10, 21), 0, 3, 3] for _ in range(100)]
+    X = np.array(rows, dtype=np.float32)
+    y = np.zeros(len(X))
+    return build_baseline(X, y, EXPLAIN_FEATURES)
+
+
+def test_normal_block_has_no_findings():
+    profile = make_profile()
+    assert explain_block([15, 0, 3, 3], EXPLAIN_FEATURES, profile) == []
+
+
+def test_event_never_seen_in_normal_blocks_is_top_cause():
+    profile = make_profile()
+    findings = explain_block([200, 4, 3, 3], EXPLAIN_FEATURES, profile)
+
+    assert findings[0].feature == "E1"
+    assert findings[0].kind == "UNSEEN_IN_NORMAL"
+    assert "never appears in normal blocks" in findings[0].message
+
+
+def test_missing_expected_event_is_reported():
+    profile = make_profile()
+    findings = explain_block([15, 0, 0, 3], EXPLAIN_FEATURES, profile)
+
+    assert [item.kind for item in findings] == ["MISSING_EXPECTED"]
+    assert findings[0].feature == "E5"
+
+
+def test_counts_above_and_below_range_are_reported():
+    profile = make_profile()
+    findings = explain_block([100, 0, 3, 1], EXPLAIN_FEATURES, profile)
+    kinds = {item.feature: item.kind for item in findings}
+
+    assert kinds["log_count"] == "ABOVE_NORMAL_RANGE"
+    assert kinds["E9"] == "BELOW_NORMAL_RANGE"
+
+
+def test_findings_are_sorted_and_limited():
+    profile = make_profile()
+    findings = explain_block([100, 2, 0, 1], EXPLAIN_FEATURES, profile, top_n=2)
+
+    assert len(findings) == 2
+    assert findings[0].score >= findings[1].score
+
+
+def test_wrong_number_of_values_is_rejected():
+    profile = make_profile()
+    with pytest.raises(ValueError):
+        explain_block([1, 2], EXPLAIN_FEATURES, profile)
+
+
+def test_old_baseline_without_low_range_still_works():
+    profile = make_profile()
+    stats = profile.get("E9")
+    old_stats = type(stats)(**{**stats.__dict__, "p1": None, "min": None})
+
+    assert check_feature("E9", 1, old_stats) is None
+
+
+def test_flag_mask_matches_explain_block():
+    profile = make_profile()
+    blocks = np.array(
+        [[15, 0, 3, 3], [200, 4, 3, 3], [15, 0, 0, 3], [100, 0, 3, 1]],
+        dtype=np.float32,
+    )
+    mask = flag_mask(blocks, EXPLAIN_FEATURES, profile)
+    expected = [
+        bool(explain_block(row, EXPLAIN_FEATURES, profile)) for row in blocks
+    ]
+
+    assert mask.tolist() == expected
+
+
+def test_event_descriptions_make_messages_readable(tmp_path):
+    templates = tmp_path / "templates.csv"
+    templates.write_text(
+        "EventId,EventTemplate\nE1,[*]Adding an already existing block[*]\n",
+        encoding="utf-8",
+    )
+    descriptions = load_event_descriptions(templates)
+    profile = make_profile()
+
+    findings = explain_block([15, 2, 3, 3], EXPLAIN_FEATURES, profile, descriptions)
+
+    assert descriptions["E1"] == "Adding an already existing block"
+    assert 'E1 "Adding an already existing block"' in findings[0].message
