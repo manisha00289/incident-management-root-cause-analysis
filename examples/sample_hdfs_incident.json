@@ -1,0 +1,56 @@
+{
+  "incident_id": "INC-HDFS-0003",
+  "title": "Event never seen in normal blocks: E7 \"writeBlock received exception\"",
+  "severity": "HIGH",
+  "pipeline": "hdfs",
+  "error_count": 3253,
+  "error_code": "E7:UNSEEN_IN_NORMAL",
+  "status": "OPEN",
+  "first_seen": "2008-11-09 20:35:33",
+  "last_seen": "2008-11-11 10:59:40",
+  "root_cause": {
+    "kind": "UNSEEN_IN_NORMAL",
+    "feature": "E7",
+    "description": "writeBlock received exception"
+  },
+  "related_findings": [
+    {
+      "kind": "MISSING_EXPECTED",
+      "feature": "E26",
+      "blocks": 3251,
+      "share": 0.9994
+    },
+    {
+      "kind": "MISSING_EXPECTED",
+      "feature": "E9",
+      "blocks": 3251,
+      "share": 0.9994
+    },
+    {
+      "kind": "BELOW_NORMAL_RANGE",
+      "feature": "info_count",
+      "blocks": 3241,
+      "share": 0.9963
+    }
+  ],
+  "evidence": [
+    {
+      "timestamp": "2008-11-11 08:17:14",
+      "block_id": "blk_-1000723577943457888",
+      "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+      "other_findings": [
+        "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+        "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+      ]
+    },
+    {
+      "timestamp": "2008-11-10 01:04:51",
+      "block_id": "blk_-1013481023655112960",
+      "message": "E7 \"writeBlock received exception\" appeared 1 time; it never appears in normal blocks.",
+      "other_findings": [
+        "E11 \"PacketResponder for block terminating\" is missing; it appears in 100% of normal blocks.",
+        "E26 \"BLOCK* NameSystem addStoredBlock: blockMap updated: is added to size\" is missing; it appears in 100% of normal blocks."
+      ]
+    }
+  ]
+}

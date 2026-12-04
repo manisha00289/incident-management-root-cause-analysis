@@ -1,6 +1,6 @@
 # Incident Management & Root Cause Analysis Platform
 
-**A Python-based incident analytics project featuring application log processing, incident detection, HDFS benchmark log analysis, and experimental machine learning-based anomaly detection. The project aims to evolve into an evidence-driven incident investigation platform.**
+**A Python and PySpark incident analytics project: it detects incidents in application logs, processes the 11-million-line HDFS benchmark, flags anomalous blocks with machine learning, and explains each anomaly with log evidence before grouping them into incidents in a shared SQLite store.**
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![PySpark](https://img.shields.io/badge/PySpark-Local%20Mode-E25A1C)
@@ -17,6 +17,10 @@
 
   HDFS benchmark logs ──► Parse ──► Match 29 event templates ──► 32 features per block ──► Random Forest
   (11M lines, PySpark)                                             (575K blocks)            anomaly score
+                                                                         │
+                                                                         ▼
+                        Compare with normal baseline ──► Explain each anomaly ──► Group into incidents
+                        (558K normal blocks)              (log evidence)          (same SQLite table)
 ```
 
 1. **Parse** raw log lines into structured records (timestamp, level, pipeline or block ID, message).
@@ -25,6 +29,7 @@
 4. **Save** incidents as a JSON report and in a SQLite table for tracking.
 5. **Scale up with PySpark**: process the full 11-million-line HDFS benchmark and build 32 count features for each of its 575,061 blocks.
 6. **Experiment** with machine learning: score blocks with a Random Forest anomaly detector.
+7. **Explain root causes**: compare each anomalous block with a baseline learned from normal blocks, and group blocks with the same cause into incidents (see [Root Cause Analysis](#root-cause-analysis)).
 
 Try it in under a minute: `python scripts/generate_sample_report.py` (see [Sample Output](#sample-output)).
 
@@ -34,12 +39,12 @@ Modern distributed systems generate millions of log records across applications,
 
 The **Incident Management & Root Cause Analysis Platform** explores how data engineering, log analytics, machine learning, and incident management can help engineering teams identify and investigate operational issues.
 
-The current implementation consists of two independent Python-based workflows:
+The current implementation consists of two workflows that share one incident store:
 
 - An application log incident detection pipeline with JSON reporting and SQLite persistence.
-- An HDFS benchmark log processing pipeline (in Python and in PySpark) with an experimental machine learning anomaly detector.
+- An HDFS benchmark log processing pipeline (in Python and in PySpark) with an experimental machine learning anomaly detector and a root cause engine that turns anomalies into explained incidents.
 
-The long-term goal is to bring these capabilities together into a unified incident investigation platform.
+Both workflows write incidents with the same fields to the same SQLite table.
 
 ## Problem Statement
 
@@ -55,7 +60,7 @@ This project explores how data engineering and machine learning techniques can h
 
 ## Architecture
 
-The project currently contains two independently implemented workflows.
+The two workflows process different logs but write incidents with the same fields to one SQLite table.
 
 ```text
              INCIDENT MANAGEMENT PROJECT
@@ -67,7 +72,7 @@ The project currently contains two independently implemented workflows.
   APPLICATION LOGS               HDFS LOG ANALYTICS
           |                             |
           v                             v
-  Python Log Parser              HDFS Log Parser
+  Python Log Parser              HDFS Log Parser (Python + PySpark)
           |                             |
           v                             v
   Error Grouping                 Event Template Matching
@@ -75,26 +80,24 @@ The project currently contains two independently implemented workflows.
           v                             v
   Severity Assignment            Block Feature Aggregation
           |                             |
+          |                             v
+          |                      Random Forest Model (Experimental)
+          |                             |
+          |                             v
+          |                      Root Cause Engine
+          |                      (baseline + explanations)
+          |                             |
           v                             v
-  JSON + SQLite                  Dataset Preparation
-  (Implemented)                        |
-                                        v
-                                 Random Forest Model
-                                 (Experimental)
-
-          FUTURE INTEGRATION
-                  |
-                  v
-       Evidence-Based Investigation
-                  |
-                  v
-          REST API / Dashboard
-                  |
-                  v
-            AWS Deployment
+   INC-0001 ...                   INC-HDFS-0001 ...
+          |                             |
+          +--------------+--------------+
+                         |
+                         v
+              Shared SQLite incidents table
+                         |
+                         v
+          FUTURE: REST API / Dashboard / AWS
 ```
-
-The two implemented workflows currently operate independently. Integration into a unified incident investigation platform is part of the development roadmap.
 
 ## Technology Stack
 
@@ -160,9 +163,18 @@ Implemented capabilities:
 
 A reproducible evaluation script, `scripts/evaluate_model.py`, runs both the random split and the pattern-separated validation and saves the results to [`reports/model_evaluation.json`](reports/model_evaluation.json). See [Model Evaluation and Validation](#model-evaluation-and-validation) for the results.
 
-### 5. Automated Testing
+### 5. Root Cause Analysis
 
-The project currently includes 37 automated tests covering:
+- Learns a baseline of normal behavior from 558,223 normal HDFS blocks.
+- Explains every anomalous block with specific log evidence.
+- Groups blocks with the same root cause into incidents with severity, timestamps, and example blocks.
+- Saves HDFS incidents to the same SQLite table as application-log incidents.
+
+See [Root Cause Analysis](#root-cause-analysis) for results.
+
+### 6. Automated Testing
+
+The project currently includes 64 automated tests covering:
 
 - Incident detection.
 - HDFS log parsing.
@@ -170,8 +182,9 @@ The project currently includes 37 automated tests covering:
 - Block feature aggregation.
 - Dataset preparation.
 - Feature building and model evaluation scripts.
+- Root cause baseline, explanations, and HDFS incident grouping and storage.
 
-Latest verified result: **37 tests passed.** GitHub Actions runs the full test suite and the sample report on every push to `main`.
+Latest verified result: **64 tests passed.** GitHub Actions runs the full test suite and the sample report on every push to `main`.
 
 ## Sample Output
 
@@ -254,6 +267,57 @@ Fold sizes differ because whole pattern groups are kept together, and a few very
 
 The Random Forest remains experimental. Next steps include threshold tuning, richer features (such as event order and timing), and testing other models before any production use.
 
+## Root Cause Analysis
+
+The anomaly detector says *that* a block is unusual. The root cause engine explains *why*, using only evidence from the logs.
+
+### How It Works
+
+1. **Learn normal behavior.** `scripts/build_baseline.py` profiles every feature across the 558,223 blocks labeled Normal: typical counts, percentiles, and how often each event appears. Anomalies are excluded so they cannot distort the baseline.
+2. **Explain each block.** `backend/root_cause.py` compares a block with the baseline and lists what is unusual, strongest signal first:
+
+   | Finding | Meaning |
+   |---|---|
+   | `UNSEEN_IN_NORMAL` | An event that never appears in normal blocks |
+   | `RARE_IN_NORMAL` | An event that appears in under 1% of normal blocks |
+   | `MISSING_EXPECTED` | An event present in at least 95% of normal blocks is absent |
+   | `ABOVE_NORMAL_RANGE` | A count above the normal 99th percentile |
+   | `BELOW_NORMAL_RANGE` | A count below the normal 1st percentile |
+
+3. **Group into incidents.** `scripts/create_hdfs_incidents.py` groups blocks that share the same top finding into one incident, adds severity, timestamps, related findings, and example blocks, and saves it to the shared SQLite table.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Anomalous blocks explained | 16,838 of 16,838 (100%) |
+| Normal blocks also flagged | 7,684 of 558,223 (1.4%) |
+| Incidents created | 16 (7 HIGH, 9 MEDIUM) |
+
+The largest incidents:
+
+| Incident | Severity | Blocks | Root cause |
+|---|---|---:|---|
+| INC-HDFS-0001 | HIGH | 4,542 | E20 *"Unexpected error trying to delete block"* (rare in normal blocks) |
+| INC-HDFS-0002 | HIGH | 3,291 | E16 *"Transmitted block"* (rare in normal blocks), a sign of re-replication |
+| INC-HDFS-0003 | HIGH | 3,253 | E7 *"writeBlock received exception"* (never seen in normal blocks) |
+| INC-HDFS-0004 | HIGH | 2,950 | E11 *"PacketResponder for block terminating"* missing, so the replica pipeline never finished |
+| INC-HDFS-0005 | HIGH | 1,239 | E28 *"addStoredBlock request… does not belong to any file"* (rare in normal blocks) |
+
+Each incident also lists the findings that usually come with its root cause. For example, in INC-HDFS-0003, 99.9% of blocks with a write exception (E7) are also missing the "block stored" (E26) and "block received" (E9) events. See [`examples/sample_hdfs_incident.json`](examples/sample_hdfs_incident.json) for the full incident.
+
+**Limitation:** the baseline and the anomaly labels come from the same dataset, so these explanations describe known anomalies. They do not prove the rules would catch new kinds of failure.
+
+### Run It
+
+```bash
+python scripts/build_baseline.py --features data/processed/spark_block_features.csv --labels data/raw/anomaly_label.csv --output reports/normal_baseline.json
+python scripts/explain_anomalies.py --features data/processed/spark_block_features.csv --labels data/raw/anomaly_label.csv --baseline reports/normal_baseline.json --templates data/raw/HDFS.log_templates.csv --output reports/root_cause_summary.json
+python scripts/create_hdfs_incidents.py --features data/processed/spark_block_features.csv --labels data/raw/anomaly_label.csv --baseline reports/normal_baseline.json --templates data/raw/HDFS.log_templates.csv --output reports/hdfs_incidents.json
+```
+
+The results are in [`reports/root_cause_summary.json`](reports/root_cause_summary.json) and [`reports/hdfs_incidents.json`](reports/hdfs_incidents.json). Rerunning the last command replaces earlier HDFS incidents in SQLite and keeps application-log incidents.
+
 ## HDFS Benchmark Dataset
 
 This project uses the HDFS benchmark dataset from [LogHub](https://github.com/logpai/loghub).
@@ -331,20 +395,29 @@ incident-management-root-cause-analysis/
 │   ├── block_processor.py
 │   ├── dataset_preparation.py
 │   ├── anomaly_detector.py
+│   ├── root_cause.py
+│   ├── hdfs_incidents.py
 │   ├── spark_hdfs_processor.py
 │   └── spark_smoke_test.py
 │
 ├── scripts/
 │   ├── generate_sample_report.py
 │   ├── build_hdfs_features.py
-│   └── evaluate_model.py
+│   ├── evaluate_model.py
+│   ├── build_baseline.py
+│   ├── explain_anomalies.py
+│   └── create_hdfs_incidents.py
 │
 ├── examples/
 │   ├── sample_application_log.txt
-│   └── sample_incident_report.json
+│   ├── sample_incident_report.json
+│   └── sample_hdfs_incident.json
 │
 ├── reports/
-│   └── model_evaluation.json
+│   ├── model_evaluation.json
+│   ├── normal_baseline.json
+│   ├── root_cause_summary.json
+│   └── hdfs_incidents.json
 │
 ├── tests/
 │   ├── test_incidents.py
@@ -352,7 +425,9 @@ incident-management-root-cause-analysis/
 │   ├── test_event_matcher.py
 │   ├── test_block_processor.py
 │   ├── test_dataset_preparation.py
-│   └── test_evaluation_scripts.py
+│   ├── test_evaluation_scripts.py
+│   ├── test_root_cause.py
+│   └── test_hdfs_incidents.py
 │
 ├── .github/
 │   └── workflows/
@@ -431,9 +506,12 @@ The project is being developed incrementally across four phases.
 
 ### Phase 2: Investigation Intelligence
 
-- [ ] Evidence-based root cause investigation engine.
-- [ ] Incident correlation and enrichment.
-- [ ] Evidence generation and investigation recommendations.
+- [x] Evidence-based root cause engine (normal baseline and per-block explanations).
+- [x] HDFS incidents grouped by root cause and saved to the shared SQLite table.
+- [x] Incident correlation: related findings that usually come with each root cause.
+- [x] Evidence generation: example blocks with readable explanations for every incident.
+- [ ] Investigation recommendations (suggested next steps for each incident type).
+- [ ] Root cause checks on new, unlabeled data using model predictions.
 
 ### Phase 3: Application Development
 
